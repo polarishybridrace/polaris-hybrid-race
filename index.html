@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Polaris Hybrid Race 2027</title>
-<meta name="claude:search" content="Site d'une course hybride par équipes de deux, l'Aurora Edition, à Liège le 27 mars 2027. On y découvre le format (4 × 800 m de course et 8 stations), les infos pratiques et les partenaires, et un bouton Inscription mène à la billetterie. Page noire aux aurores boréales et accents jaune-vert, avec une arche d'arrivée, dans l'esprit des sites Hyrox.">
+<meta name="claude:search" content="Site d'une course hybride par équipes de deux, l'Aurora Edition, à Liège le 27 mars 2027. On y découvre les formats Open et Pro dans des onglets, un compte à rebours, les infos pratiques et les partenaires, et un bouton Inscription mène à la billetterie. Page noire aux aurores boréales et accents jaune-vert, avec une arche d'arrivée, dans l'esprit des sites Hyrox.">
 <meta name="description" content="Polaris Hybrid Race – Aurora Edition : course hybride par équipes de 2 à Liège, le samedi 27 mars 2027. 4 × 800 m de run et 8 stations fonctionnelles. 100 teams maximum, inscriptions ouvertes.">
 <meta name="keywords" content="course hybride, hybrid race, Liège, Belgique, 27 mars 2027, Polaris Fitness, course par équipe, fitness race, Hyrox Liège, compétition fitness">
 <link rel="icon" href="logo-blanc.svg" type="image/svg+xml">
@@ -47,107 +47,188 @@
 }
 </script>
 <style>
-:root{color-scheme:dark;--bg:#000;--card:#0d0f12;--ink:#fff;--soft:#a7adb4;--lime:#d8fb06;--line:#22262b;
---grad:linear-gradient(90deg,#3b6cff,#22c8e6 35%,#3ef08f 65%,#d8fb06)}
+:root{color-scheme:dark;--bg:#000;--card:#0d0f12;--ink:#fff;--soft:#a7adb4;--lime:#d8fb06;--cyan:#22c8e6;--line:#22262b;
+--grad:linear-gradient(90deg,#3b6cff,#22c8e6 35%,#3ef08f 65%,#d8fb06);--acc:var(--lime)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-h1,h2,h3,.disp{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;line-height:1.05;margin:0;text-transform:uppercase}
+h1,h2,h3{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;line-height:1.05;margin:0;text-transform:uppercase}
 h2{font-size:clamp(30px,5.4vw,56px);margin-bottom:20px}
 h3{font-size:18px}
-.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .c{text-align:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;background:var(--lime);color:#000;font:800 15px Unbounded,"Arial Black",sans-serif;text-transform:uppercase;text-decoration:none;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
-.btn:hover{background:#e8ff80}
-.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;background:var(--lime);color:#000;font:800 15px Unbounded,"Arial Black",sans-serif;text-transform:uppercase;text-decoration:none;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:transform .2s,background .2s;border:0;cursor:pointer}
+.btn:hover{background:#ecff70;transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 .ghost{background:#fff}.ghost:hover{background:#ddd}
 
-/* Logo PHR/27 */
 .logo{display:inline-flex;flex-direction:column;align-items:stretch;text-decoration:none;line-height:1}
-.logo .mk{font:italic 900 1em Unbounded,"Arial Black",sans-serif;letter-spacing:-.02em;color:#fff}
-.logo .mk i{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo img{display:block;height:auto;max-width:100%}
 .logo .nm{font:800 .17em Unbounded,sans-serif;letter-spacing:.32em;text-align:center;margin-top:.35em;white-space:nowrap}
 .logo .ed{display:flex;align-items:center;gap:.4em;margin-top:.3em}
 .logo .ed span{flex:1;background:var(--lime);color:#000;font:800 .13em Unbounded,sans-serif;letter-spacing:.3em;text-align:center;padding:.25em 0;transform:skewX(-14deg);white-space:nowrap}
 .logo .ed b{font:italic 900 .2em Unbounded,sans-serif;color:var(--lime);letter-spacing:-.05em}
 
-nav{position:sticky;top:0;z-index:5;background:#000d;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:24px;padding:10px max(5vw,16px)}
-nav .logo{font-size:30px}
-nav ul{display:flex;gap:22px;list-style:none;margin:0 auto 0 0;padding:0;flex-wrap:wrap}
-nav ul a{text-decoration:none;color:var(--soft);font:600 13px Unbounded,sans-serif;text-transform:uppercase}
-nav ul a:hover{color:#fff}
+/* Menu */
+nav{position:sticky;top:0;z-index:20;background:#000c;backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+nav.scrolled{border-color:var(--line);background:#000e}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);transition:padding .3s}
+nav.scrolled .wrap{padding-block:7px}
+.lg-nav{width:150px}
+nav ul{display:flex;gap:6px;list-style:none;margin:0 auto 0 0;padding:0}
+nav ul a{position:relative;display:block;padding:10px 12px;text-decoration:none;color:var(--soft);font:600 13px Unbounded,sans-serif;text-transform:uppercase;transition:color .2s}
+nav ul a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav ul a:hover,nav ul a.on{color:#fff}
+nav ul a.on::after,nav ul a:hover::after{transform:scaleX(1)}
 nav .btn{min-height:44px;padding:0 20px;font-size:13px}
-@media(max-width:820px){nav ul{display:none}nav .btn{margin-left:auto}}
+.burger{display:none;width:44px;height:44px;background:none;border:0;color:#fff;cursor:pointer;padding:10px}
+.burger span{display:block;height:2px;background:currentColor;margin:6px 0;transition:transform .3s,opacity .3s}
+nav.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+nav.open .burger span:nth-child(2){opacity:0}
+nav.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media(max-width:820px){
+  .burger{display:block;margin-left:auto}
+  nav ul{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#000;border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 18px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+  nav.open ul{opacity:1;transform:none;pointer-events:auto}
+  nav ul a{font-size:16px;padding:14px 0}
+  nav ul a::after{left:0;right:auto;width:40px}
+  nav .btn{order:2}
+}
 
+/* Hero */
 .hero{position:relative;overflow:hidden;background:#000}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
+.aur1,.aur2{transform-box:fill-box;transform-origin:center}
+.aur1{animation:drift 14s ease-in-out infinite alternate}
+.aur2{animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(-4%) scaleY(.9)}to{transform:translateX(4%) scaleY(1.12)}}
+.stars circle{animation:tw 3s ease-in-out infinite alternate}
+.stars circle:nth-child(2n){animation-delay:1.5s}
+.stars circle:nth-child(3n){animation-delay:.7s}
+@keyframes tw{from{opacity:.2}to{opacity:1}}
 .hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(56px,9vw,120px) max(5vw,16px) clamp(48px,7vw,96px)}
 .hero .logo{font-size:clamp(64px,13vw,170px)}
-.hero h1{font-size:clamp(15px,1.8vw,20px);font-weight:600;text-transform:none;font-family:Inter,sans-serif;color:#d9dde2;max-width:40em;margin:34px 0 26px;line-height:1.5}
-.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 0;margin-bottom:34px}
+.lg-hero{width:4.4em}
+.hero h1{font:600 clamp(15px,1.8vw,20px)/1.5 Inter,sans-serif;text-transform:none;color:#d9dde2;max-width:40em;margin:34px 0 26px}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 0;margin-bottom:30px}
 .facts div{padding:0 clamp(14px,2.4vw,30px);border-left:1px solid #ffffff30}
 .facts div:first-child{border:0}
 .facts b{display:block;font:800 clamp(20px,2.6vw,30px) Unbounded,sans-serif}
 .facts small{color:var(--soft);font-size:14px}
+.count{display:flex;gap:10px;justify-content:center;margin-bottom:32px}
+.count div{min-width:76px;padding:10px 8px;background:#ffffff0d;border:1px solid #ffffff1f}
+.count b{display:block;font:900 clamp(24px,3.4vw,36px)/1 Unbounded,sans-serif;font-variant-numeric:tabular-nums}
+.count small{color:var(--soft);font-size:13px}
 .cta-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.hero .in{opacity:0;transform:translateY(24px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
 
-.big{font-size:clamp(48px,11vw,150px);letter-spacing:-.01em;text-align:center;margin-bottom:12px;white-space:nowrap}
-.intro{max-width:60ch;margin:0 auto 44px;color:var(--soft);font-size:17px;text-align:center}
+/* Apparitions au défilement */
+.js .rv{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.vis{opacity:1;transform:none}
+
+/* Format : onglets */
+.tabs{display:flex;justify-content:center;margin:0 auto 34px;width:max-content;max-width:100%;padding:5px;background:#111418;border:1px solid var(--line);position:relative}
+.tabs button{position:relative;z-index:1;min-height:48px;padding:0 clamp(22px,4vw,44px);background:none;border:0;color:var(--soft);font:800 15px Unbounded,sans-serif;text-transform:uppercase;cursor:pointer;transition:color .3s}
+.tabs button[aria-selected=true]{color:#000}
+.tabs .pill{position:absolute;top:5px;bottom:5px;left:5px;background:var(--acc);transition:left .35s cubic-bezier(.2,.7,.2,1),width .35s,background .35s}
+#format{transition:background .5s}
+#format.pro{background:radial-gradient(ellipse at top,#0b2a33,#000 60%)}
+#format.pro{--acc:var(--cyan)}
+.big{font-size:clamp(44px,11vw,150px);letter-spacing:-.01em;text-align:center;margin-bottom:12px;white-space:nowrap}
+.big.pro{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro{max-width:60ch;margin:0 auto 40px;color:var(--soft);font-size:17px;text-align:center}
+.panel{animation:swap .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 .wod{list-style:none;margin:0 auto;padding:0;max-width:760px;text-align:center}
-.wod li{font:800 clamp(16px,2.4vw,26px)/1.25 Unbounded,sans-serif;text-transform:uppercase;padding:11px 0}
-.wod li.run{color:var(--lime)}
-.wod li small{display:block;font:400 14px Inter,sans-serif;text-transform:none;color:var(--soft);margin-top:4px}
+.wod li{font:800 clamp(16px,2.4vw,26px)/1.25 Unbounded,sans-serif;text-transform:uppercase;padding:11px 0;opacity:0;animation:up .45s forwards}
+.wod li.run{color:var(--acc)}
+.soon{max-width:560px;margin:0 auto;padding:36px 24px;border:1px dashed #ffffff40;text-align:center}
+.soon b{display:block;font:800 22px Unbounded,sans-serif;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.soon p{margin:0;color:var(--soft)}
 .totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--line)}
 .totals div{padding:26px 10px 0;text-align:center}
 .totals b{display:block;white-space:nowrap;font:900 clamp(24px,5vw,60px)/1 Unbounded,sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .totals small{color:var(--soft);font-size:15px}
 
+/* Infos */
 .infos{background:var(--lime);color:#000}
-.infos .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 44px}
-.infos h3{margin-bottom:8px}
-.infos p{margin:0}
-@media(max-width:820px){.infos .grid{grid-template-columns:minmax(0,1fr)}}
+.infos .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:#000;color:#fff;padding:26px 24px 28px;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:10px 10px 0 #0003}
+.card:hover::before{transform:scaleX(1)}
+.card svg{width:34px;height:34px;color:var(--lime);margin-bottom:14px;transition:transform .4s}
+.card:hover svg{transform:scale(1.15) rotate(-6deg)}
+.card h3{margin-bottom:8px}
+.card p{margin:0;color:#c7ccd2}
+.infos .rv:nth-child(2){transition-delay:.08s}.infos .rv:nth-child(3){transition-delay:.16s}.infos .rv:nth-child(5){transition-delay:.08s}.infos .rv:nth-child(6){transition-delay:.16s}
+@media(max-width:900px){.infos .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.infos .grid{grid-template-columns:minmax(0,1fr)}}
 
+/* Inscription */
 .signup{position:relative;background:#000;overflow:hidden}
-.signup::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;background:radial-gradient(closest-side,#3ef08f55,#22c8e633 50%,transparent);pointer-events:none}
+.signup::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;background:radial-gradient(closest-side,#3ef08f55,#22c8e633 50%,transparent);pointer-events:none;animation:glow 6s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translateY(-12%) scale(1.1)}}
 .signup .wrap{position:relative}
 .signup p{color:#d9dde2;max-width:52ch;margin:0 auto 28px;font-size:17px}
-.signup .btn{font-size:17px;min-height:58px;padding:0 40px}
+.signup .btn{font-size:17px;min-height:58px;padding:0 40px;animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #d8fb0666}50%{box-shadow:0 0 0 14px #d8fb0600}}
 .signup .note{font-size:14px;color:var(--soft);margin:18px auto 0}
 
-.partners .row{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 30px}
-.partner{flex:1 1 240px;display:flex;align-items:center;justify-content:center;min-height:120px;background:var(--card);border:1px solid var(--line);font:800 22px Unbounded,sans-serif;text-transform:uppercase;text-align:center;padding:0 16px}
-.partners p{color:var(--soft);max-width:62ch;margin:0 0 24px}
+/* Partenaires */
+.marquee{overflow:hidden;border-block:1px solid var(--line);margin:10px 0 40px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;width:max-content;animation:scroll 28s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{display:flex;align-items:center;gap:40px;padding:30px 20px;font:800 clamp(24px,4vw,44px) Unbounded,sans-serif;text-transform:uppercase;white-space:nowrap;color:#fff}
+.track span::after{content:"///";color:var(--lime);font-style:italic}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:34px}
+.offer div{padding:22px;border:1px solid var(--line);background:var(--card);transition:border-color .3s,transform .3s}
+.offer div:hover{border-color:var(--lime);transform:translateY(-4px)}
+.offer b{display:block;font:800 16px Unbounded,sans-serif;text-transform:uppercase;color:var(--lime);margin-bottom:6px}
+.offer p{margin:0;color:var(--soft)}
+@media(max-width:820px){.offer{grid-template-columns:minmax(0,1fr)}}
+.partners .lead{color:var(--soft);max-width:62ch;margin:0 0 24px}
 
+/* FAQ */
 .faq{border-top:1px solid var(--line)}
-.faq details{border-bottom:1px solid var(--line);padding:14px 0}
-.faq summary{cursor:pointer;font:800 16px Unbounded,sans-serif;text-transform:uppercase;min-height:44px;display:flex;align-items:center}
-.faq details p{color:var(--soft);margin:8px 0 0;max-width:68ch}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font:800 16px Unbounded,sans-serif;text-transform:uppercase;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-size:26px;color:var(--lime);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--soft);margin:0 0 18px;max-width:68ch;animation:swap .35s}
 
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-between;align-items:center}
-footer .logo{font-size:44px}
-.logo img{display:block;height:auto;max-width:100%}
-.lg-nav{width:150px}
-.lg-hero{width:4.4em}
 .lg-foot{width:200px;height:auto}
+.top{position:fixed;right:16px;bottom:16px;z-index:15;width:48px;height:48px;display:grid;place-items:center;background:var(--lime);color:#000;text-decoration:none;font-weight:900;font-size:20px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.top.show{opacity:1;transform:none;pointer-events:auto}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero .in,.wod li{opacity:1;transform:none}
+  .js .rv{opacity:1;transform:none}
+}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
-<nav aria-label="Navigation principale">
+<nav aria-label="Navigation principale" id="nav">
   <div class="wrap">
     <a class="logo" href="#top"><img src="logo-blanc.svg" alt="PHR/27, accueil" width="988" height="178" class="lg-nav"></a>
-    <ul>
+    <ul id="menu">
       <li><a href="#format">Le format</a></li>
       <li><a href="#infos">Infos</a></li>
       <li><a href="#partenaires">Partenaires</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <a class="btn js-inscription" href="https://competitioncorner.net/events/23165" rel="noopener" target="_blank">Inscription</a>
   </div>
 </nav>
@@ -156,29 +237,33 @@ footer .logo{font-size:44px}
   <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
       <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#3b6cff"/><stop offset=".4" stop-color="#22c8e6"/><stop offset=".7" stop-color="#3ef08f"/><stop offset="1" stop-color="#d8fb06"/></linearGradient>
-      <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <mask id="m"><rect width="1440" height="800" fill="url(#fade)"/></mask>
     </defs>
-    <g mask="url(#m)" opacity=".38">
-      <path d="M-60 300 C 260 120, 520 380, 820 220 S 1260 80, 1500 220 L1500 420 C 1220 300, 1040 430, 800 400 S 260 330, -60 500 Z" fill="url(#g1)"/>
-      <path d="M-60 520 C 300 400, 620 560, 920 450 S 1320 420, 1500 480 L1500 600 C 1250 560, 1080 600, 900 590 S 380 560, -60 660 Z" fill="url(#g1)" opacity=".6"/>
+    <g opacity=".34">
+      <path class="aur1" d="M-60 300 C 260 120, 520 380, 820 220 S 1260 80, 1500 220 L1500 420 C 1220 300, 1040 430, 800 400 S 260 330, -60 500 Z" fill="url(#g1)"/>
+      <path class="aur2" d="M-60 520 C 300 400, 620 560, 920 450 S 1320 420, 1500 480 L1500 600 C 1250 560, 1080 600, 900 590 S 380 560, -60 660 Z" fill="url(#g1)" opacity=".6"/>
     </g>
-    <g fill="#fff" opacity=".6"><circle cx="120" cy="70" r="1.4"/><circle cx="420" cy="50" r="1.6"/><circle cx="760" cy="40" r="1.3"/><circle cx="1040" cy="60" r="1.5"/><circle cx="1320" cy="90" r="1.4"/><circle cx="260" cy="160" r="1"/><circle cx="1180" cy="170" r="1"/><circle cx="600" cy="120" r="1"/><circle cx="80" cy="700" r="1"/><circle cx="1380" cy="720" r="1.2"/></g>
+    <g class="stars" fill="#fff"><circle cx="120" cy="70" r="1.4"/><circle cx="420" cy="50" r="1.6"/><circle cx="760" cy="40" r="1.3"/><circle cx="1040" cy="60" r="1.5"/><circle cx="1320" cy="90" r="1.4"/><circle cx="260" cy="160" r="1"/><circle cx="1180" cy="170" r="1"/><circle cx="600" cy="120" r="1"/><circle cx="80" cy="700" r="1"/><circle cx="1380" cy="720" r="1.2"/><circle cx="900" cy="200" r="1.1"/><circle cx="330" cy="260" r="1"/></g>
   </svg>
   <div class="wrap">
-    <div class="logo">
+    <div class="logo in">
       <img src="logo-blanc.svg" alt="PHR/27" width="988" height="178" class="lg-hero">
       <span class="nm">Polaris Hybrid Race</span>
       <span class="ed"><span>Aurora Edition</span><b>///</b></span>
     </div>
-    <h1>Polaris Hybrid Race – Aurora Edition : la course hybride par équipes de deux de Polaris Fitness, à Liège. 4 × 800 m de run et 8 stations fonctionnelles.</h1>
-    <div class="facts">
+    <h1 class="in" style="animation-delay:.15s">Polaris Hybrid Race – Aurora Edition : la course hybride par équipes de deux de Polaris Fitness, à Liège. 4 × 800 m de run et 8 stations fonctionnelles.</h1>
+    <div class="facts in" style="animation-delay:.3s">
       <div><b>27.03.27</b><small>Samedi</small></div>
       <div><b>Liège</b><small>Belgique</small></div>
       <div><b>2</b><small>Athlètes par team</small></div>
       <div><b>90 €</b><small>Par team</small></div>
     </div>
-    <div class="cta-row">
+    <div class="count in" style="animation-delay:.42s" id="count" aria-label="Compte à rebours avant la course">
+      <div><b id="cd-d">–</b><small>jours</small></div>
+      <div><b id="cd-h">–</b><small>heures</small></div>
+      <div><b id="cd-m">–</b><small>min</small></div>
+      <div><b id="cd-s">–</b><small>sec</small></div>
+    </div>
+    <div class="cta-row in" style="animation-delay:.55s">
       <a class="btn js-inscription" href="https://competitioncorner.net/events/23165" rel="noopener" target="_blank">S'inscrire</a>
       <a class="btn ghost" href="#format">Le format</a>
     </div>
@@ -188,10 +273,22 @@ footer .logo{font-size:44px}
 <main>
 <section class="band" id="format">
   <div class="wrap">
-    <h2 class="big">Open Race</h2>
-    <p class="intro">Quatre blocs : 800 m de run, puis deux stations. Les deux athlètes de la team se partagent les répétitions. Charges hommes / femmes en kg.</p>
-    <ol class="wod" id="wod"></ol>
-    <div class="totals">
+    <div class="tabs rv" role="tablist" aria-label="Choisir la course">
+      <span class="pill" id="pill"></span>
+      <button role="tab" id="tab-open" aria-selected="true" aria-controls="panel" data-k="open">Open</button>
+      <button role="tab" id="tab-pro" aria-selected="false" aria-controls="panel" data-k="pro" tabindex="-1">Pro</button>
+    </div>
+    <div id="panel" role="tabpanel" aria-labelledby="tab-open">
+      <h2 class="big">Open Race</h2>
+      <p class="intro">Quatre blocs : 800 m de run, puis deux stations. Les deux athlètes de la team se partagent les répétitions. Charges hommes / femmes en kg.</p>
+      <ol class="wod">
+        <li class="run">800 m run</li><li>80 cal Row</li><li>80 Deadlifts (60/45)</li>
+        <li class="run">800 m run</li><li>80 cal Bike Erg</li><li>80 m Farmer Carry (45/30)</li>
+        <li class="run">800 m run</li><li>80 cal Ski</li><li>80 Burpees Box Step Over</li>
+        <li class="run">800 m run</li><li>80 cal Echo Bike</li><li>80 Wall Ball Shots (6/3)</li>
+      </ol>
+    </div>
+    <div class="totals rv">
       <div><b>3,2 km</b><small>de course à pied</small></div>
       <div><b>8</b><small>stations de 80</small></div>
       <div><b>100</b><small>teams maximum</small></div>
@@ -201,20 +298,13 @@ footer .logo{font-size:44px}
 
 <section class="band infos" id="infos">
   <div class="wrap">
-    <h2>Infos pratiques</h2>
-    <div class="grid">
-      <div><h3>Quand ?</h3><p>Le samedi 27 mars 2027, toute la journée. Le planning des vagues de départ sera publié après la clôture des inscriptions.</p></div>
-      <div><h3>Où ?</h3><p>À Liège. L'adresse exacte du site de course sera annoncée très bientôt sur cette page et sur notre Instagram.</p></div>
-      <div><h3>Pour qui ?</h3><p>Coureurs, athlètes de salle, crossfitters : il suffit d'être deux et motivés. 100 teams maximum, soit 200 athlètes.</p></div>
-      <div><h3>Inscription</h3><p>90 € par team de deux, à payer en ligne sur Competition Corner au moment de l'inscription.</p></div>
-      <div><h3>Sur place</h3><p>T-shirt athlète, DJ et speaker, photographes et vidéastes, et un village partenaires pour les athlètes et le public.</p></div>
-      <div><h3>Public</h3><p>Famille et amis sont les bienvenus pour encourager les teams tout au long de la journée.</p></div>
-    </div>
+    <h2 class="rv">Infos pratiques</h2>
+    <div class="grid" id="cards"></div>
   </div>
 </section>
 
 <section class="band signup c" id="inscription">
-  <div class="wrap">
+  <div class="wrap rv">
     <h2>Prêts à courir sous l'aurore ?</h2>
     <p>Les inscriptions se font sur Competition Corner. Les places sont limitées à 100 teams : trouve ton binôme et réservez votre place.</p>
     <a class="btn js-inscription" href="https://competitioncorner.net/events/23165" rel="noopener" target="_blank">Inscription</a>
@@ -224,23 +314,28 @@ footer .logo{font-size:44px}
 
 <section class="band partners" id="partenaires">
   <div class="wrap">
-    <h2>Partenaires</h2>
-    <div class="row">
-      <div class="partner">Nico Peinture</div>
-      <div class="partner">NJ Detailing</div>
+    <h2 class="rv">Partenaires</h2>
+  </div>
+  <div class="marquee rv" aria-label="Nos partenaires : Nico Peinture, NJ Detailing"><div class="track" id="track"></div></div>
+  <div class="wrap">
+    <p class="lead rv">Envie d'associer votre marque à la Polaris Hybrid Race ? Trois façons de nous rejoindre. Pour figurer sur les t-shirts et les dossards, l'accord doit être conclu avant le 31 janvier 2027.</p>
+    <div class="offer">
+      <div class="rv"><b>Sponsor</b><p>Votre logo sur les visuels, les t-shirts, les dossards et nos réseaux.</p></div>
+      <div class="rv"><b>Partenaire</b><p>Matériel, produits ou lots pour les podiums et la tombola.</p></div>
+      <div class="rv"><b>Exposant</b><p>Un stand sur le village partenaires, face aux athlètes et au public.</p></div>
     </div>
-    <p>Envie d'associer votre marque à la Polaris Hybrid Race ? Sponsoring, lots pour les podiums ou stand sur le village : contactez Polaris Fitness. Pour figurer sur les t-shirts et les dossards, l'accord doit être conclu avant le 31 janvier 2027.</p>
-    <a class="btn ghost js-sponsor" href="#partenaires">Devenir partenaire</a>
+    <a class="btn ghost js-sponsor rv" href="#partenaires">Devenir partenaire</a>
   </div>
 </section>
 
 <section class="band faq" id="faq">
   <div class="wrap">
-    <h2>FAQ</h2>
+    <h2 class="rv">FAQ</h2>
+    <div class="rv">
     <details><summary>Qu'est-ce qu'une course hybride ?</summary><p>Une course qui mélange course à pied et exercices fonctionnels (rameur, ski erg, soulevés de terre, wall balls…). On enchaîne un segment de run, puis des stations, jusqu'à la ligne d'arrivée.</p></details>
     <details><summary>Comment s'inscrire ?</summary><p>Clique sur « Inscription » : tu arrives sur notre page Competition Corner, où tu crées ta team et règles les 90 €.</p></details>
-    <details><summary>Faut-il être un athlète confirmé ?</summary><p>Non. Le format par deux permet de répartir l'effort sur les stations. Un bon niveau de condition physique suffit pour aller au bout.</p></details>
     <details><summary>Combien de teams peuvent participer ?</summary><p>100 teams maximum. Une fois ce nombre atteint, les inscriptions sont clôturées.</p></details>
+    </div>
   </div>
 </section>
 </main>
@@ -252,22 +347,107 @@ footer .logo{font-size:44px}
     <a href="https://www.instagram.com/p/Dg2Yo78gDL5/" rel="noopener" target="_blank">Suivre la course sur Instagram</a>
   </div>
 </footer>
+<a class="top" id="top-btn" href="#top" aria-label="Revenir en haut">↑</a>
 
 <script>
 {
-  // Liens à remplacer si besoin
+  // ===== Liens et contenus à modifier =====
   const INSCRIPTION_URL = "https://competitioncorner.net/events/23165";
   const SPONSOR_URL = "#partenaires";
+  const RACE_START = new Date("2027-03-27T08:00:00+01:00");
+  const PARTNERS = ["Nico Peinture", "NJ Detailing"];
+  const RACES = {
+    open: {
+      title: "Open Race",
+      intro: "Quatre blocs : 800 m de run, puis deux stations. Les deux athlètes de la team se partagent les répétitions. Charges hommes / femmes en kg.",
+      wod: ["800 m run", "80 cal Row", "80 Deadlifts (60/45)", "800 m run", "80 cal Bike Erg", "80 m Farmer Carry (45/30)", "800 m run", "80 cal Ski", "80 Burpees Box Step Over", "800 m run", "80 cal Echo Bike", "80 Wall Ball Shots (6/3)"]
+    },
+    pro: {
+      title: "Pro Race",
+      intro: "La course pour les athlètes confirmés. Le programme détaillé arrive très bientôt.",
+      wod: [] // programme Pro à ajouter
+    }
+  };
+  const INFOS = [
+    ["cal", "Quand ?", "Le samedi 27 mars 2027, toute la journée. Le planning des vagues de départ sera publié après la clôture des inscriptions."],
+    ["pin", "Où ?", "À Liège. L'adresse exacte du site de course sera annoncée très bientôt sur cette page et sur notre Instagram."],
+    ["team", "Pour qui ?", "Coureurs, athlètes de salle, crossfitters : il suffit d'être deux et motivés. 100 teams maximum, soit 200 athlètes."],
+    ["tag", "Inscription", "90 € par team de deux, à payer en ligne sur Competition Corner au moment de l'inscription."],
+    ["star", "Sur place", "T-shirt athlète, DJ et speaker, photographes et vidéastes, et un village partenaires pour les athlètes et le public."],
+    ["cheer", "Public", "Famille et amis sont les bienvenus pour encourager les teams tout au long de la journée."]
+  ];
+  // ========================================
+
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   document.querySelectorAll(".js-inscription").forEach(a => a.href = INSCRIPTION_URL);
   document.querySelectorAll(".js-sponsor").forEach(a => a.href = SPONSOR_URL);
 
-  const wod = [
-    ["run", "800 m run"], ["", "80 cal Row"], ["", "80 Deadlifts (60/45)"],
-    ["run", "800 m run"], ["", "80 cal Bike Erg"], ["", "80 m Farmer Carry (45/30)"],
-    ["run", "800 m run"], ["", "80 cal Ski"], ["", "80 Burpees Box Step Over"],
-    ["run", "800 m run"], ["", "80 cal Echo Bike"], ["", "80 Wall Ball Shots (6/3)"]
-  ];
-  document.getElementById("wod").innerHTML = wod.map(w => '<li class="' + w[0] + '">' + w[1] + '</li>').join('');
+  // Icônes des cartes
+  const ic = {
+    cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    pin: '<path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    team: '<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8" r="3"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M11 20c.3-3.2 2.7-6 5.5-6 3 0 5.5 2.7 5.5 6"/>',
+    tag: '<path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8" r="1.5"/>',
+    star: '<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',
+    cheer: '<path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V11M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10.5V6a1.5 1.5 0 0 1 3 0v7c0 4-2.5 8-6.5 8S4 18 4 15l-.5-3a1.5 1.5 0 0 1 3-.5L7 13"/>'
+  };
+  $("cards").innerHTML = INFOS.map(([i, t, p]) =>
+    '<div class="card rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic[i] + '</svg><h3>' + esc(t) + '</h3><p>' + esc(p) + '</p></div>').join("");
+
+  // Bandeau partenaires (répété pour défiler en boucle)
+  const one = PARTNERS.concat(PARTNERS, PARTNERS).map(n => '<span>' + esc(n) + '</span>').join("");
+  $("track").innerHTML = one + one.replace(/<span>/g, '<span aria-hidden="true">');
+
+  // Onglets Open / Pro
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const pill = $("pill"), panel = $("panel"), sec = $("format");
+  function place(btn) { pill.style.left = btn.offsetLeft + "px"; pill.style.width = btn.offsetWidth + "px"; }
+  function show(k, focus) {
+    const r = RACES[k], btn = tabs.find(b => b.dataset.k === k);
+    tabs.forEach(b => { const on = b === btn; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+    place(btn); sec.classList.toggle("pro", k === "pro");
+    panel.setAttribute("aria-labelledby", btn.id);
+    const list = r.wod.length
+      ? '<ol class="wod">' + r.wod.map((w, i) => '<li class="' + (/run/i.test(w) ? "run" : "") + '" style="animation-delay:' + (i * 0.05) + 's">' + esc(w) + '</li>').join("") + '</ol>'
+      : '<div class="soon"><b>Programme bientôt dévoilé</b><p>Le détail de la Pro Race arrive très vite. Suis-nous sur Instagram pour être le premier au courant.</p></div>';
+    panel.innerHTML = '<div class="panel"><h2 class="big' + (k === "pro" ? " pro" : "") + '">' + esc(r.title) + '</h2><p class="intro">' + esc(r.intro) + '</p>' + list + '</div>';
+    if (focus) btn.focus();
+  }
+  tabs.forEach((b, i) => {
+    b.addEventListener("click", () => show(b.dataset.k));
+    b.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; show(n.dataset.k, true); }
+    });
+  });
+  place(tabs[0]);
+  document.fonts && document.fonts.ready.then(() => place(tabs.find(b => b.getAttribute("aria-selected") === "true")));
+  const ro = new ResizeObserver(() => place(tabs.find(b => b.getAttribute("aria-selected") === "true")));
+  ro.observe(document.querySelector(".tabs"));
+
+  // Compte à rebours
+  function tick() {
+    let s = Math.max(0, Math.floor((RACE_START - Date.now()) / 1000));
+    const d = Math.floor(s / 86400); s %= 86400;
+    $("cd-d").textContent = d; $("cd-h").textContent = String(Math.floor(s / 3600)).padStart(2, "0");
+    $("cd-m").textContent = String(Math.floor(s % 3600 / 60)).padStart(2, "0"); $("cd-s").textContent = String(s % 60).padStart(2, "0");
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Apparitions au défilement
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+  // Menu : section active, ombre au défilement, menu mobile, bouton haut
+  const nav = $("nav"), links = [...document.querySelectorAll("#menu a")], topBtn = $("top-btn");
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  ["format", "infos", "partenaires", "faq"].forEach(id => spy.observe($(id)));
+  addEventListener("scroll", () => { const y = scrollY; nav.classList.toggle("scrolled", y > 20); topBtn.classList.toggle("show", y > 700); }, { passive: true });
+  const burger = $("burger");
+  burger.addEventListener("click", () => { const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); burger.setAttribute("aria-label", o ? "Fermer le menu" : "Ouvrir le menu"); });
+  links.forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); burger.setAttribute("aria-expanded", false); }));
 }
 </script>
 </body>
