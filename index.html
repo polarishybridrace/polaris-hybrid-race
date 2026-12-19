@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Polaris Hybrid Race 2027</title>
 <meta name="claude:search" content="Site d'une course hybride par équipes de deux, l'Aurora Edition, à Liège le 27 mars 2027. On y découvre les formats Open et Pro dans des onglets, un compte à rebours, les infos pratiques et les partenaires, et un bouton Inscription mène à la billetterie. Page noire aux aurores boréales et accents jaune-vert, avec une arche d'arrivée, dans l'esprit des sites Hyrox.">
-<meta name="description" content="Polaris Hybrid Race – Aurora Edition : course hybride par équipes de 2 à Liège, le samedi 27 mars 2027. 4 × 800 m de run et 8 stations fonctionnelles. 100 teams maximum, inscriptions ouvertes.">
-<meta name="keywords" content="course hybride, hybrid race, Liège, Belgique, 27 mars 2027, Polaris Fitness, course par équipe, fitness race, Hyrox Liège, compétition fitness">
+<meta name="description" content="Polaris Hybrid Race – Aurora Edition : course hybride par équipes de 2 à Oupeye (Liège), le samedi 27 mars 2027. 4 × 800 m de run et 8 stations fonctionnelles. 100 teams maximum, inscriptions ouvertes.">
+<meta name="keywords" content="course hybride, hybrid race, Liège, Oupeye, Belgique, 27 mars 2027, Polaris Fitness, course par équipe, fitness race, Hyrox Liège, compétition fitness">
 <link rel="icon" href="logo-blanc.svg" type="image/svg+xml">
 <link rel="canonical" href="https://polarishybridrace.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_BE">
 <meta property="og:title" content="Polaris Hybrid Race 2027 – Course hybride à Liège">
-<meta property="og:description" content="Le samedi 27 mars 2027 à Liège : 4 × 800 m de run et 8 stations, par équipes de 2. 100 teams maximum.">
+<meta property="og:description" content="Le samedi 27 mars 2027 à Oupeye (Liège) : 4 × 800 m de run et 8 stations, par équipes de 2. 100 teams maximum.">
 <meta property="og:url" content="https://polarishybridrace.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,8 +31,8 @@
   "sport": "Course hybride",
   "location": {
     "@type": "Place",
-    "name": "Liège",
-    "address": {"@type": "PostalAddress", "addressLocality": "Liège", "addressCountry": "BE"}
+    "name": "Polaris Fitness",
+    "address": {"@type": "PostalAddress", "streetAddress": "Rue César de Paepe 43", "postalCode": "4683", "addressLocality": "Oupeye", "addressRegion": "Liège", "addressCountry": "BE"}
   },
   "organizer": {"@type": "Organization", "name": "Polaris Fitness"},
   "offers": {
@@ -256,10 +256,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
       <span class="nm">Polaris Hybrid Race</span>
       <span class="ed"><span>Aurora Edition</span><b>///</b></span>
     </div>
-    <h1 class="in" style="animation-delay:.15s">Polaris Hybrid Race – Aurora Edition : la course hybride par équipes de deux de Polaris Fitness, à Liège. 4 × 800 m de run et 8 stations fonctionnelles.</h1>
+    <h1 class="in" style="animation-delay:.15s">Polaris Hybrid Race – Aurora Edition : la course hybride par équipes de deux de Polaris Fitness, à Oupeye (Liège). 4 × 800 m de run et 8 stations fonctionnelles.</h1>
     <div class="facts in" style="animation-delay:.3s">
       <div><b>27.03.27</b><small>Samedi</small></div>
-      <div><b>Liège</b><small>Belgique</small></div>
+      <div><b>Oupeye</b><small>Liège</small></div>
       <div><b>2</b><small>Athlètes par team</small></div>
       <div><b>90 €</b><small>Par team</small></div>
     </div>
@@ -350,7 +350,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
 <footer class="band">
   <div class="wrap">
     <img src="logo-blanc.svg" alt="PHR/27" width="988" height="178" class="lg-foot">
-    <div>Polaris Hybrid Race – Aurora Edition<br>Organisée par Polaris Fitness · Liège, 27 mars 2027</div>
+    <div>Polaris Hybrid Race – Aurora Edition<br>Organisée par Polaris Fitness · Rue César de Paepe 43, 4683 Oupeye · 27 mars 2027</div>
     <a href="https://www.instagram.com/p/Dg2Yo78gDL5/" rel="noopener" target="_blank">Suivre la course sur Instagram</a>
   </div>
 </footer>
@@ -361,7 +361,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
   // ===== Liens et contenus à modifier =====
   const INSCRIPTION_URL = "https://competitioncorner.net/events/23165";
   const SPONSOR_URL = "https://docs.google.com/forms/d/1PRYyzNwPx7IH2W9h_UK9mI_GmgvidyJmKys7fQu-oSw/viewform";
-  const ADRESSE = "Liège, Belgique"; // remplacer par l'adresse exacte du lieu
+  const ADRESSE = "Rue César de Paepe 43, 4683 Oupeye, Belgique";
   const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ADRESSE);
   const GCAL_URL = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Polaris Hybrid Race – PHR/27") + "&dates=20270327/20270328&location=" + encodeURIComponent(ADRESSE) + "&details=" + encodeURIComponent("Course hybride par équipes de 2. Infos : https://polarishybridrace.github.io/");
   const RACE_START = new Date("2027-03-27T08:00:00+01:00");
@@ -380,7 +380,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
   };
   const INFOS = [
     ["cal", "Quand ?", "Le samedi 27 mars 2027, toute la journée. Le planning des vagues de départ sera publié après la clôture des inscriptions."],
-    ["pin", "Où ?", "À Liège. L'adresse exacte du site de course sera annoncée très bientôt sur cette page et sur notre Instagram."],
+    ["pin", "Où ?", "Rue César de Paepe 43, 4683 Oupeye, à quelques minutes de Liège."],
     ["team", "Pour qui ?", "Coureurs, athlètes de salle, crossfitters : il suffit d'être deux et motivés. 100 teams maximum, soit 200 athlètes."],
     ["tag", "Inscription", "90 € par team de deux, à payer en ligne sur Competition Corner au moment de l'inscription."],
     ["star", "Sur place", "T-shirt athlète, DJ et speaker, photographes et vidéastes, et un village partenaires pour les athlètes et le public."],
