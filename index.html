@@ -157,6 +157,7 @@ nav.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 .games{--pm:#c9b3f2;--po:#ff8c42;background:linear-gradient(200deg,#1c1530,#0d0a16 65%);position:relative;overflow:hidden;border-block:1px solid #2a2140}
 .games .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
 .games .stats{order:1}.games .gtxt{order:2}
+@media(min-width:821px){.games .gtxt{padding-left:clamp(32px,4vw,64px)}}
 .games h2{color:var(--pm)}
 .games h2 span{color:var(--po)}
 .gvid{position:absolute;top:0;left:0;bottom:0;width:50%;height:100%;object-fit:cover;object-position:center 30%;z-index:0;background:#000}
