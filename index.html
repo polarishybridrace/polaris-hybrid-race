@@ -467,7 +467,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
 </section>
 
 <section class="band games" id="games">
-  <video class="gvid" id="gvid" src="games.mp4" poster="games-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <video class="gvid" id="gvid" poster="games-poster.jpg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" aria-hidden="true"></video>
   <div class="wrap">
     <div class="gtxt rv">
       <h2>Pourquoi nous <span>faire confiance ?</span></h2>
@@ -619,8 +619,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
 
   // Vidéo des Games : pause si mouvement réduit, et hors écran
   const gv = $("gvid");
-  gv.muted = true;
-  new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? gv.play().catch(() => {}) : gv.pause())).observe(gv);
+  gv.muted = true; gv.defaultMuted = true; gv.setAttribute("muted", "");
+  gv.src = matchMedia("(max-width: 820px)").matches ? "games-mobile.mp4" : "games.mp4";
+  let gvOn = false;
+  const gvPlay = () => { if (gvOn) gv.play().catch(() => {}); };
+  new IntersectionObserver(es => es.forEach(e => { gvOn = e.isIntersecting; gvOn ? gvPlay() : gv.pause(); })).observe(gv);
+  gv.addEventListener("canplay", gvPlay);
+  // Téléphones : si la lecture auto est bloquée, on relance au premier geste
+  ["touchstart", "touchend", "scroll", "click"].forEach(ev => addEventListener(ev, gvPlay, { passive: true }));
 
   // Chiffres qui défilent (Polaris Games)
   const fmt = n => n.toLocaleString("fr-BE").replace(/\u202f|\u00a0/g, " ");
