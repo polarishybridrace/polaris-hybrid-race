@@ -51,6 +51,72 @@
   "maximumAttendeeCapacity": 200
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Qu'est-ce qu'une course hybride ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Une course qui mélange course à pied et exercices fonctionnels (rameur, ski erg, soulevés de terre, wall balls…). On enchaîne un segment de run, puis des stations, jusqu'à la ligne d'arrivée."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Open ou Pro, que choisir ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Les deux courses ont le même enchaînement. La Pro est plus lourde (par exemple Deadlifts 80/55 au lieu de 60/45, Wall Balls 9/6 au lieu de 6/3) et remplace le step over par un jump over sur la box. Choisis l'Open si tu découvres la course hybride."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Comment s'inscrire ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Clique sur « Inscription » : tu arrives sur notre page Competition Corner, où tu crées ta team et règles l'inscription."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Combien de teams peuvent participer ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "100 teams maximum. Une fois ce nombre atteint, les inscriptions sont clôturées."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "Organization",
+   "name": "Polaris Fitness",
+   "email": "info.polarishybridrace@gmail.com",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rue César de Paepe 43",
+    "postalCode": "4683",
+    "addressLocality": "Oupeye",
+    "addressCountry": "BE"
+   },
+   "sameAs": [
+    "https://www.instagram.com/polarishybridrace_/",
+    "https://www.instagram.com/polarisgames_/"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "name": "Polaris Hybrid Race",
+   "url": "https://polarishybridrace.github.io/",
+   "inLanguage": "fr-BE"
+  }
+ ]
+}
+</script>
 <style>
 :root{color-scheme:dark;--bg:#000;--card:#0d0f12;--ink:#fff;--soft:#a7adb4;--lime:#d8fb06;--cyan:#22c8e6;--line:#22262b;
 --grad:linear-gradient(90deg,#3b6cff,#22c8e6 35%,#3ef08f 65%,#d8fb06);--acc:var(--lime)}
@@ -267,6 +333,8 @@ a.card:hover .go{transform:translateX(6px)}
 .ccard span{color:var(--soft);overflow-wrap:anywhere}
 @media(max-width:620px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .legal{font-size:14px;color:var(--soft)}
+.flinks{display:flex;flex-direction:column;gap:6px}
+.faq details p a{color:var(--cyan)}
 
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-between;align-items:center}
@@ -421,7 +489,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
   <div class="wrap">
     <h2 class="rv">FAQ</h2>
     <div class="rv">
-    <details><summary>Qu'est-ce qu'une course hybride ?</summary><p>Une course qui mélange course à pied et exercices fonctionnels (rameur, ski erg, soulevés de terre, wall balls…). On enchaîne un segment de run, puis des stations, jusqu'à la ligne d'arrivée.</p></details>
+    <details><summary>Qu'est-ce qu'une course hybride ?</summary><p>Une course qui mélange course à pied et exercices fonctionnels (rameur, ski erg, soulevés de terre, wall balls…). On enchaîne un segment de run, puis des stations, jusqu'à la ligne d'arrivée. <a href="course-hybride.html">Lire notre guide complet</a>.</p></details>
     <details><summary>Open ou Pro, que choisir ?</summary><p>Les deux courses ont le même enchaînement. La Pro est plus lourde (par exemple Deadlifts 80/55 au lieu de 60/45, Wall Balls 9/6 au lieu de 6/3) et remplace le step over par un jump over sur la box. Choisis l'Open si tu découvres la course hybride.</p></details>
     <details><summary>Comment s'inscrire ?</summary><p>Clique sur « Inscription » : tu arrives sur notre page Competition Corner, où tu crées ta team et règles l'inscription.</p></details>
     <details><summary>Combien de teams peuvent participer ?</summary><p>100 teams maximum. Une fois ce nombre atteint, les inscriptions sont clôturées.</p></details>
@@ -445,7 +513,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
   <div class="wrap">
     <img src="logo-aurore.svg" alt="PHR/27" width="988" height="178" class="lg-foot">
     <div>Polaris Hybrid Race – Aurora Edition<br>Organisée par Polaris Fitness · Rue César de Paepe 43, 4683 Oupeye · 27 mars 2027</div>
-    <a class="legal" href="mentions-legales.html">Mentions légales</a>
+    <nav class="flinks" aria-label="Guides"><a class="legal" href="course-hybride.html">Qu'est-ce qu'une course hybride ?</a><a class="legal" href="se-preparer.html">Se préparer en 8 semaines</a><a class="legal" href="mentions-legales.html">Mentions légales</a></nav>
     <a class="ig" href="https://www.instagram.com/polarishybridrace_/" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@polarishybridrace_</a>
   </div>
 </footer>
