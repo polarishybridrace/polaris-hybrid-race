@@ -79,7 +79,7 @@ nav.scrolled .wrap{padding-block:7px}
 .lg-nav{width:150px}
 nav ul{display:flex;gap:6px;list-style:none;margin:0 auto 0 0;padding:0}
 nav ul a{position:relative;display:block;padding:10px 12px;text-decoration:none;color:var(--soft);font:600 13px Unbounded,sans-serif;text-transform:uppercase;transition:color .2s}
-nav ul a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav ul a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 nav ul a:hover,nav ul a.on{color:#fff}
 nav ul a.on::after,nav ul a:hover::after{transform:scaleX(1)}
 nav .btn{min-height:44px;padding:0 20px;font-size:13px}
@@ -100,7 +100,8 @@ nav.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 /* Hero */
 .hero{position:relative;overflow:hidden;background:#000}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
-.aur1,.aur2{transform-box:fill-box;transform-origin:center}
+.aur1,.aur2,.aur3{transform-box:fill-box;transform-origin:center}
+.aur3{animation:drift 22s ease-in-out infinite alternate}
 .aur1{animation:drift 14s ease-in-out infinite alternate}
 .aur2{animation:drift 18s ease-in-out infinite alternate-reverse}
 @keyframes drift{from{transform:translateX(-4%) scaleY(.9)}to{transform:translateX(4%) scaleY(1.12)}}
@@ -134,7 +135,13 @@ nav.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 .tabs button{position:relative;z-index:1;min-height:48px;padding:0 clamp(22px,4vw,44px);background:none;border:0;color:var(--soft);font:800 15px Unbounded,sans-serif;text-transform:uppercase;cursor:pointer;transition:color .3s}
 .tabs button[aria-selected=true]{color:#000}
 .tabs .pill{position:absolute;top:5px;bottom:5px;left:5px;background:var(--acc);transition:left .35s cubic-bezier(.2,.7,.2,1),width .35s,background .35s}
-#format{transition:background .5s}
+#format{transition:background .5s;position:relative;overflow:hidden}
+#format>.wrap{position:relative;z-index:1}
+#format::before{content:"";position:absolute;inset:-20% -30%;z-index:0;background:radial-gradient(40% 30% at 20% 20%,#3b6cff40,transparent 70%),radial-gradient(35% 28% at 80% 35%,#3ef08f33,transparent 70%),radial-gradient(40% 30% at 50% 85%,#d8fb0626,transparent 70%);animation:sway 16s ease-in-out infinite alternate}
+@keyframes sway{from{transform:translate(-4%,-2%) rotate(-3deg)}to{transform:translate(4%,3%) rotate(3deg)}}
+.band-line{height:4px;background:var(--grad);background-size:200% 100%;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:200% 0}}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--grad);transform-origin:left;transform:scaleX(0)}
 #format.pro{background:radial-gradient(ellipse at top,#0b2a33,#000 60%)}
 #format.pro{--acc:var(--cyan)}
 .big{font-size:clamp(44px,11vw,150px);letter-spacing:-.01em;text-align:center;margin-bottom:12px;white-space:nowrap}
@@ -145,6 +152,7 @@ nav.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 .wod{list-style:none;margin:0 auto;padding:0;max-width:760px;text-align:center}
 .wod li{font:800 clamp(16px,2.4vw,26px)/1.25 Unbounded,sans-serif;text-transform:uppercase;padding:11px 0;opacity:0;animation:up .45s forwards}
 .wod li.run{color:var(--acc)}
+#format:not(.pro) .big{background:linear-gradient(90deg,#fff 0%,#fff 55%,#3ef08f 80%,#d8fb06);-webkit-background-clip:text;background-clip:text;color:transparent}
 .soon{max-width:560px;margin:0 auto;padding:36px 24px;border:1px dashed #ffffff40;text-align:center}
 .soon b{display:block;font:800 22px Unbounded,sans-serif;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
 .soon p{margin:0;color:var(--soft)}
@@ -184,7 +192,9 @@ nav.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 .ig:hover{color:var(--lime)}
 
 /* Infos */
-.infos{background:var(--lime);color:#000}
+.infos{background:linear-gradient(120deg,#3b6cff,#22c8e6,#3ef08f,#d8fb06,#22c8e6,#3b6cff);background-size:300% 300%;animation:aurorabg 18s ease-in-out infinite alternate;color:#000}
+.infos h2{color:#000}
+@keyframes aurorabg{from{background-position:0% 50%}to{background-position:100% 50%}}
 .infos .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .card{background:#000;color:#fff;padding:26px 24px 28px;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
 .card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .4s}
@@ -206,7 +216,7 @@ a.card:hover .go{transform:translateX(6px)}
 
 /* Inscription */
 .signup{position:relative;background:#000;overflow:hidden}
-.signup::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;background:radial-gradient(closest-side,#3ef08f55,#22c8e633 50%,transparent);pointer-events:none;animation:glow 6s ease-in-out infinite alternate}
+.signup::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;background:radial-gradient(closest-side,#3ef08f88,#22c8e655 45%,#3b6cff33 70%,transparent);pointer-events:none;animation:glow 6s ease-in-out infinite alternate}
 @keyframes glow{to{transform:translateY(-12%) scale(1.1)}}
 .signup .wrap{position:relative}
 .signup p{color:#d9dde2;max-width:52ch;margin:0 auto 28px;font-size:17px}
@@ -219,7 +229,7 @@ a.card:hover .go{transform:translateX(6px)}
 .track{display:flex;width:max-content;animation:scroll 28s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
 .track span{display:flex;align-items:center;gap:40px;padding:30px 20px;font:800 clamp(24px,4vw,44px) Unbounded,sans-serif;text-transform:uppercase;white-space:nowrap;color:#fff}
-.track span::after{content:"///";color:var(--lime);font-style:italic}
+.track span::after{content:"///";font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes scroll{to{transform:translateX(-50%)}}
 .offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:34px}
 .offer div{padding:22px;border:1px solid var(--line);background:var(--card);transition:border-color .3s,transform .3s}
@@ -234,7 +244,7 @@ a.card:hover .go{transform:translateX(6px)}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;font:800 16px Unbounded,sans-serif;text-transform:uppercase;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;font-size:26px;color:var(--lime);transition:transform .3s}
+.faq summary::after{content:"+";flex:none;font-size:26px;color:var(--cyan);transition:transform .3s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{color:var(--soft);margin:0 0 18px;max-width:68ch;animation:swap .35s}
 
@@ -256,6 +266,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
 <body>
 
 <nav aria-label="Navigation principale" id="nav">
+  <div class="prog" id="prog"></div>
   <div class="wrap">
     <a class="logo" href="#top"><img src="logo-blanc.svg" alt="PHR/27, accueil" width="988" height="178" class="lg-nav"></a>
     <ul id="menu">
@@ -275,9 +286,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
     <defs>
       <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#3b6cff"/><stop offset=".4" stop-color="#22c8e6"/><stop offset=".7" stop-color="#3ef08f"/><stop offset="1" stop-color="#d8fb06"/></linearGradient>
     </defs>
-    <g opacity=".34">
+    <g opacity=".62">
       <path class="aur1" d="M-60 300 C 260 120, 520 380, 820 220 S 1260 80, 1500 220 L1500 420 C 1220 300, 1040 430, 800 400 S 260 330, -60 500 Z" fill="url(#g1)"/>
       <path class="aur2" d="M-60 520 C 300 400, 620 560, 920 450 S 1320 420, 1500 480 L1500 600 C 1250 560, 1080 600, 900 590 S 380 560, -60 660 Z" fill="url(#g1)" opacity=".6"/>
+      <path class="aur3" d="M-60 140 C 300 40, 560 220, 860 110 S 1280 20, 1500 90 L1500 200 C 1240 160, 1060 260, 840 230 S 300 180, -60 280 Z" fill="url(#g1)" opacity=".45"/>
     </g>
     <g class="stars" fill="#fff"><circle cx="120" cy="70" r="1.4"/><circle cx="420" cy="50" r="1.6"/><circle cx="760" cy="40" r="1.3"/><circle cx="1040" cy="60" r="1.5"/><circle cx="1320" cy="90" r="1.4"/><circle cx="260" cy="160" r="1"/><circle cx="1180" cy="170" r="1"/><circle cx="600" cy="120" r="1"/><circle cx="80" cy="700" r="1"/><circle cx="1380" cy="720" r="1.2"/><circle cx="900" cy="200" r="1.1"/><circle cx="330" cy="260" r="1"/></g>
   </svg>
@@ -333,6 +345,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
   </div>
 </section>
 
+<div class="band-line" aria-hidden="true"></div>
 <section class="band infos" id="infos">
   <div class="wrap">
     <h2 class="rv">Infos pratiques</h2>
@@ -349,6 +362,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
   </div>
 </section>
 
+<div class="band-line" aria-hidden="true"></div>
 <section class="band partners" id="partenaires">
   <div class="wrap">
     <h2 class="rv">Partenaires</h2>
@@ -383,6 +397,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
   </div>
 </section>
 
+<div class="band-line" aria-hidden="true"></div>
 <section class="band faq" id="faq">
   <div class="wrap">
     <h2 class="rv">FAQ</h2>
@@ -538,7 +553,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
     if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
   }), { rootMargin: "-45% 0px -50% 0px" });
   ["format", "infos", "partenaires", "faq"].forEach(id => spy.observe($(id)));
-  addEventListener("scroll", () => { const y = scrollY; nav.classList.toggle("scrolled", y > 20); topBtn.classList.toggle("show", y > 700); }, { passive: true });
+  const prog = $("prog");
+  addEventListener("scroll", () => { const y = scrollY; prog.style.transform = "scaleX(" + Math.min(1, y / (document.documentElement.scrollHeight - innerHeight)) + ")"; nav.classList.toggle("scrolled", y > 20); topBtn.classList.toggle("show", y > 700); }, { passive: true });
   const burger = $("burger");
   burger.addEventListener("click", () => { const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); burger.setAttribute("aria-label", o ? "Fermer le menu" : "Ouvrir le menu"); });
   links.forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); burger.setAttribute("aria-expanded", false); }));
