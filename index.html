@@ -164,6 +164,12 @@ nav.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 .card:hover svg{transform:scale(1.15) rotate(-6deg)}
 .card h3{margin-bottom:8px}
 .card p{margin:0;color:#c7ccd2}
+a.card{display:block;text-decoration:none}
+.card .go{display:inline-block;margin-top:16px;font:800 13px Unbounded,sans-serif;text-transform:uppercase;color:var(--lime);transition:transform .3s}
+a.card:hover .go{transform:translateX(6px)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--lime);color:#fff;text-decoration:none;font-weight:700;font-size:14px;transition:background .2s,color .2s}
+.acts a:hover{background:var(--lime);color:#000}
 .infos .rv:nth-child(2){transition-delay:.08s}.infos .rv:nth-child(3){transition-delay:.16s}.infos .rv:nth-child(5){transition-delay:.08s}.infos .rv:nth-child(6){transition-delay:.16s}
 @media(max-width:900px){.infos .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.infos .grid{grid-template-columns:minmax(0,1fr)}}
@@ -324,7 +330,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
       <div class="rv"><b>Partenaire</b><p>Matériel, produits ou lots pour les podiums et la tombola.</p></div>
       <div class="rv"><b>Exposant</b><p>Un stand sur le village partenaires, face aux athlètes et au public.</p></div>
     </div>
-    <a class="btn ghost js-sponsor rv" href="#partenaires">Devenir partenaire</a>
+    <a class="btn ghost js-sponsor rv" href="https://docs.google.com/forms/d/1PRYyzNwPx7IH2W9h_UK9mI_GmgvidyJmKys7fQu-oSw/viewform" rel="noopener" target="_blank">Devenir partenaire</a>
   </div>
 </section>
 
@@ -354,7 +360,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
 {
   // ===== Liens et contenus à modifier =====
   const INSCRIPTION_URL = "https://competitioncorner.net/events/23165";
-  const SPONSOR_URL = "#partenaires";
+  const SPONSOR_URL = "https://docs.google.com/forms/d/1PRYyzNwPx7IH2W9h_UK9mI_GmgvidyJmKys7fQu-oSw/viewform";
+  const ADRESSE = "Liège, Belgique"; // remplacer par l'adresse exacte du lieu
+  const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ADRESSE);
+  const GCAL_URL = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Polaris Hybrid Race – PHR/27") + "&dates=20270327/20270328&location=" + encodeURIComponent(ADRESSE) + "&details=" + encodeURIComponent("Course hybride par équipes de 2. Infos : https://polarishybridrace.github.io/");
   const RACE_START = new Date("2027-03-27T08:00:00+01:00");
   const PARTNERS = ["Nico Peinture", "NJ Detailing"];
   const RACES = {
@@ -393,8 +402,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
     star: '<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',
     cheer: '<path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V11M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10.5V6a1.5 1.5 0 0 1 3 0v7c0 4-2.5 8-6.5 8S4 18 4 15l-.5-3a1.5 1.5 0 0 1 3-.5L7 13"/>'
   };
-  $("cards").innerHTML = INFOS.map(([i, t, p]) =>
-    '<div class="card rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic[i] + '</svg><h3>' + esc(t) + '</h3><p>' + esc(p) + '</p></div>').join("");
+  const svg = i => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic[i] + '</svg>';
+  const ext = ' rel="noopener" target="_blank"';
+  const LINKS = {
+    cal: { more: '<div class="acts"><a href="' + esc(GCAL_URL) + '"' + ext + '>Google Agenda</a><a href="phr27.ics" download>Apple / Outlook</a></div>' },
+    pin: { href: MAPS_URL, cta: "Voir sur Google Maps" },
+    tag: { href: INSCRIPTION_URL, cta: "S'inscrire" }
+  };
+  $("cards").innerHTML = INFOS.map(([i, t, p]) => {
+    const L = LINKS[i] || {}, inner = svg(i) + '<h3>' + esc(t) + '</h3><p>' + esc(p) + '</p>';
+    if (L.href) return '<a class="card rv link" href="' + esc(L.href) + '"' + ext + '>' + inner + '<span class="go">' + esc(L.cta) + ' →</span></a>';
+    if (L.more) return '<div class="card rv">' + inner + '<span class="go">Ajouter à mon agenda</span>' + L.more + '</div>';
+    return '<div class="card rv">' + inner + '</div>';
+  }).join("");
 
   // Bandeau partenaires (répété pour défiler en boucle)
   const one = PARTNERS.concat(PARTNERS, PARTNERS).map(n => '<span>' + esc(n) + '</span>').join("");
