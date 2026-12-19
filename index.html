@@ -257,6 +257,17 @@ a.card:hover .go{transform:translateX(6px)}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{color:var(--soft);margin:0 0 18px;max-width:68ch;animation:swap .35s}
 
+/* Contact */
+.clead{color:var(--soft);font-size:17px;margin:0 0 26px;max-width:60ch}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ccard{display:flex;flex-direction:column;gap:6px;padding:26px;background:#0c1c24;border:1px solid #1a2f3a;text-decoration:none;color:#fff;transition:transform .3s,border-color .3s}
+.ccard:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.ccard svg{width:30px;height:30px;color:var(--cyan);margin-bottom:6px}
+.ccard b{font:800 16px Unbounded,sans-serif;text-transform:uppercase}
+.ccard span{color:var(--soft);overflow-wrap:anywhere}
+@media(max-width:620px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.legal{font-size:14px;color:var(--soft)}
+
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-between;align-items:center}
 .lg-foot{width:200px;height:auto}
@@ -284,6 +295,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
       <li><a href="#infos">Infos</a></li>
       <li><a href="#partenaires">Partenaires</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <a class="btn js-inscription" href="https://competitioncorner.net/events/23165" rel="noopener" target="_blank">Inscription</a>
@@ -416,12 +428,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
     </div>
   </div>
 </section>
+<div class="band-line" aria-hidden="true"></div>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2 class="rv">Contact</h2>
+    <p class="clead rv">Une question sur la course, les inscriptions ou un partenariat ? Écris-nous.</p>
+    <div class="cgrid">
+      <a class="ccard rv" href="mailto:info.polarishybridrace@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><b>E-mail</b><span>info.polarishybridrace@gmail.com</span></a>
+      <a class="ccard rv" href="https://www.instagram.com/polarishybridrace_/" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><b>Instagram</b><span>@polarishybridrace_</span></a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="band">
   <div class="wrap">
     <img src="logo-aurore.svg" alt="PHR/27" width="988" height="178" class="lg-foot">
     <div>Polaris Hybrid Race – Aurora Edition<br>Organisée par Polaris Fitness · Rue César de Paepe 43, 4683 Oupeye · 27 mars 2027</div>
+    <a class="legal" href="mentions-legales.html">Mentions légales</a>
     <a class="ig" href="https://www.instagram.com/polarishybridrace_/" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@polarishybridrace_</a>
   </div>
 </footer>
@@ -559,7 +583,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
   }), { rootMargin: "-45% 0px -50% 0px" });
-  ["format", "infos", "partenaires", "faq"].forEach(id => spy.observe($(id)));
+  ["format", "infos", "partenaires", "faq", "contact"].forEach(id => spy.observe($(id)));
   const prog = $("prog");
   addEventListener("scroll", () => { const y = scrollY; prog.style.transform = "scaleX(" + Math.min(1, y / (document.documentElement.scrollHeight - innerHeight)) + ")"; nav.classList.toggle("scrolled", y > 20); topBtn.classList.toggle("show", y > 700); }, { passive: true });
   const burger = $("burger");
