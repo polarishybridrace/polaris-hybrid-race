@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Site d'une course hybride par équipes de deux, l'Aurora Edition, à Liège le 27 mars 2027. On y découvre le format (4 × 800 m de course et 8 stations), les infos pratiques et les partenaires, et un bouton Inscription mène à la billetterie. Page noire aux aurores boréales et accents jaune-vert, avec une arche d'arrivée, dans l'esprit des sites Hyrox.">
 <meta name="description" content="Polaris Hybrid Race – Aurora Edition : course hybride par équipes de 2 à Liège, le samedi 27 mars 2027. 4 × 800 m de run et 8 stations fonctionnelles. 100 teams maximum, inscriptions ouvertes.">
 <meta name="keywords" content="course hybride, hybrid race, Liège, Belgique, 27 mars 2027, Polaris Fitness, course par équipe, fitness race, Hyrox Liège, compétition fitness">
+<link rel="icon" href="logo-blanc.svg" type="image/svg+xml">
 <link rel="canonical" href="https://polarishybridrace.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_BE">
@@ -46,8 +47,8 @@
 }
 </script>
 <style>
-:root{color-scheme:dark;--bg:#000;--card:#0d0f12;--ink:#fff;--soft:#a7adb4;--lime:#d4f53c;--line:#22262b;
---grad:linear-gradient(90deg,#3b6cff,#22c8e6 35%,#3ef08f 65%,#d4f53c)}
+:root{color-scheme:dark;--bg:#000;--card:#0d0f12;--ink:#fff;--soft:#a7adb4;--lime:#d8fb06;--line:#22262b;
+--grad:linear-gradient(90deg,#3b6cff,#22c8e6 35%,#3ef08f 65%,#d8fb06)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -130,13 +131,17 @@ nav .btn{min-height:44px;padding:0 20px;font-size:13px}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-between;align-items:center}
 footer .logo{font-size:44px}
+.logo img{display:block;height:auto;max-width:100%}
+.lg-nav{width:150px}
+.lg-hero{width:4.4em}
+.lg-foot{width:200px;height:auto}
 </style>
 </head>
 <body>
 
 <nav aria-label="Navigation principale">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="PHR/27, accueil"><span class="mk">PH<i>R/</i>27</span></a>
+    <a class="logo" href="#top"><img src="logo-blanc.svg" alt="PHR/27, accueil" width="988" height="178" class="lg-nav"></a>
     <ul>
       <li><a href="#format">Le format</a></li>
       <li><a href="#infos">Infos</a></li>
@@ -150,7 +155,7 @@ footer .logo{font-size:44px}
 <header class="hero" id="top">
   <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
-      <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#3b6cff"/><stop offset=".4" stop-color="#22c8e6"/><stop offset=".7" stop-color="#3ef08f"/><stop offset="1" stop-color="#d4f53c"/></linearGradient>
+      <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#3b6cff"/><stop offset=".4" stop-color="#22c8e6"/><stop offset=".7" stop-color="#3ef08f"/><stop offset="1" stop-color="#d8fb06"/></linearGradient>
       <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
       <mask id="m"><rect width="1440" height="800" fill="url(#fade)"/></mask>
     </defs>
@@ -161,8 +166,8 @@ footer .logo{font-size:44px}
     <g fill="#fff" opacity=".6"><circle cx="120" cy="70" r="1.4"/><circle cx="420" cy="50" r="1.6"/><circle cx="760" cy="40" r="1.3"/><circle cx="1040" cy="60" r="1.5"/><circle cx="1320" cy="90" r="1.4"/><circle cx="260" cy="160" r="1"/><circle cx="1180" cy="170" r="1"/><circle cx="600" cy="120" r="1"/><circle cx="80" cy="700" r="1"/><circle cx="1380" cy="720" r="1.2"/></g>
   </svg>
   <div class="wrap">
-    <div class="logo" role="img" aria-label="PHR/27, Polaris Hybrid Race, Aurora Edition">
-      <span class="mk">PH<i>R/</i>27</span>
+    <div class="logo">
+      <img src="logo-blanc.svg" alt="PHR/27" width="988" height="178" class="lg-hero">
       <span class="nm">Polaris Hybrid Race</span>
       <span class="ed"><span>Aurora Edition</span><b>///</b></span>
     </div>
@@ -242,7 +247,7 @@ footer .logo{font-size:44px}
 
 <footer class="band">
   <div class="wrap">
-    <div class="logo" aria-hidden="true"><span class="mk">PH<i>R/</i>27</span></div>
+    <img src="logo-blanc.svg" alt="PHR/27" width="988" height="178" class="lg-foot">
     <div>Polaris Hybrid Race – Aurora Edition<br>Organisée par Polaris Fitness · Liège, 27 mars 2027</div>
     <a href="https://www.instagram.com/p/Dg2Yo78gDL5/" rel="noopener" target="_blank">Suivre la course sur Instagram</a>
   </div>
