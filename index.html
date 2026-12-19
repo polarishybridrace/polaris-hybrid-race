@@ -192,8 +192,10 @@ nav.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 .ig:hover{color:var(--lime)}
 
 /* Infos */
-.infos{background:linear-gradient(120deg,#3b6cff,#22c8e6,#3ef08f,#d8fb06,#22c8e6,#3b6cff);background-size:300% 300%;animation:aurorabg 18s ease-in-out infinite alternate;color:#000}
-.infos h2{color:#000}
+.infos{background:radial-gradient(60% 80% at 15% 0%,#3b6cff1f,transparent 70%),radial-gradient(50% 70% at 90% 100%,#3ef08f1a,transparent 70%),#07131a;color:#fff}
+.infos h2{color:#fff}
+.infos .card{background:#0c1c24;border:1px solid #1a2f3a}
+.infos .card::before{transform:scaleX(.25)}
 @keyframes aurorabg{from{background-position:0% 50%}to{background-position:100% 50%}}
 .infos .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .card{background:#000;color:#fff;padding:26px 24px 28px;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
