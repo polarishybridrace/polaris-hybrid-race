@@ -159,6 +159,7 @@ nav.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 .games .stats{order:1}.games .gtxt{order:2}
 .games h2{color:var(--pm)}
 .games h2 span{color:var(--po)}
+.games strong{color:var(--po)}
 .games p{color:#d9d2e8;font-size:17px;max-width:56ch;margin:0 0 26px}
 .games .btn{background:var(--pm);color:#1c1530}
 .games .btn:hover{background:#ddd0f7}
@@ -250,7 +251,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
     <a class="logo" href="#top"><img src="logo-blanc.svg" alt="PHR/27, accueil" width="988" height="178" class="lg-nav"></a>
     <ul id="menu">
       <li><a href="#format">Le format</a></li>
-      <li><a href="#games">Polaris Games</a></li>
       <li><a href="#infos">Infos</a></li>
       <li><a href="#partenaires">Partenaires</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -324,20 +324,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
   </div>
 </section>
 
-<section class="band games" id="games">
-  <div class="wrap">
-    <div class="gtxt rv">
-      <h2>Par l'équipe des <span>Polaris Games</span></h2>
-      <p>Avant la PHR/27, il y a eu les Polaris Games. Notre compétition a réuni 128 athlètes venus de toute la Belgique et fait plus de 75 000 vues sur Instagram en quatre jours. La Polaris Hybrid Race, c'est la suite : même équipe, même énergie, nouveau format.</p>
-      <a class="btn ghost" href="https://www.instagram.com/polarishybridrace_/" rel="noopener" target="_blank">Voir l'ambiance sur Instagram</a>
-    </div>
-    <div class="stats">
-      <div class="rv"><b data-n="128">128</b><small>athlètes venus de toute la Belgique</small></div>
-      <div class="rv"><b data-n="75000" data-plus="1">75 000+</b><small>vues Instagram en 4 jours</small></div>
-    </div>
-  </div>
-</section>
-
 <section class="band infos" id="infos">
   <div class="wrap">
     <h2 class="rv">Infos pratiques</h2>
@@ -367,6 +353,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
       <div class="rv"><b>Exposant</b><p>Un stand sur le village partenaires, face aux athlètes et au public.</p></div>
     </div>
     <a class="btn ghost js-sponsor rv" href="https://docs.google.com/forms/d/1PRYyzNwPx7IH2W9h_UK9mI_GmgvidyJmKys7fQu-oSw/viewform" rel="noopener" target="_blank">Devenir partenaire</a>
+  </div>
+</section>
+
+<section class="band games" id="games">
+  <div class="wrap">
+    <div class="gtxt rv">
+      <h2>Pourquoi nous <span>faire confiance ?</span></h2>
+      <p>Nous sommes l'équipe derrière les <strong>Polaris Games</strong>. Notre compétition a réuni 128 athlètes venus de toute la Belgique et fait plus de 75 000 vues sur Instagram en quatre jours. Associer votre marque à la PHR/27, c'est toucher une communauté sportive engagée, avant, pendant et après l'événement.</p>
+      <a class="btn js-sponsor" href="https://docs.google.com/forms/d/1PRYyzNwPx7IH2W9h_UK9mI_GmgvidyJmKys7fQu-oSw/viewform" rel="noopener" target="_blank">Devenir partenaire</a>
+    </div>
+    <div class="stats">
+      <div class="rv"><b data-n="128">128</b><small>athlètes venus de toute la Belgique</small></div>
+      <div class="rv"><b data-n="75000" data-plus="1">75 000+</b><small>vues Instagram en 4 jours</small></div>
+    </div>
   </div>
 </section>
 
@@ -519,7 +519,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
   }), { rootMargin: "-45% 0px -50% 0px" });
-  ["format", "games", "infos", "partenaires", "faq"].forEach(id => spy.observe($(id)));
+  ["format", "infos", "partenaires", "faq"].forEach(id => spy.observe($(id)));
   addEventListener("scroll", () => { const y = scrollY; nav.classList.toggle("scrolled", y > 20); topBtn.classList.toggle("show", y > 700); }, { passive: true });
   const burger = $("burger");
   burger.addEventListener("click", () => { const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); burger.setAttribute("aria-label", o ? "Fermer le menu" : "Ouvrir le menu"); });
