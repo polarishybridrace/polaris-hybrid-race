@@ -71,7 +71,7 @@
      "name": "Open ou Pro, que choisir ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Les deux courses ont le même enchaînement. La Pro est plus lourde (par exemple Deadlifts 80/55 au lieu de 60/45, Wall Balls 9/6 au lieu de 6/3) et remplace le step over par un jump over sur la box. Choisis l'Open si tu découvres la course hybride."
+      "text": "L'Open est accessible à tout le monde : l'objectif, c'est de terminer la course et de prendre du plaisir. La Pro est plus compétitive, avec des charges pour des sportifs plus avancés (par exemple Deadlifts 80/55 au lieu de 60/45, Wall Balls 9/6 au lieu de 6/3, et un jump over au lieu d'un step over sur la box). Les deux courses ont le même enchaînement."
      }
     },
     {
@@ -416,7 +416,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
     </div>
     <div id="panel" role="tabpanel" aria-labelledby="tab-open">
       <h2 class="big">Open Race</h2>
-      <p class="intro">Quatre blocs : 800 m de run, puis deux stations. Les deux athlètes de la team se partagent les répétitions. Charges hommes / femmes en kg.</p>
+      <p class="intro">Accessible à tout le monde : l'objectif, c'est de terminer la course et de prendre du plaisir. Quatre blocs : 800 m de run, puis deux stations, que les deux athlètes de la team se partagent. Charges hommes / femmes en kg.</p>
       <ol class="wod">
         <li class="run">800 m run</li><li>80 cal Row</li><li>80 Deadlifts (60/45)</li>
         <li class="run">800 m run</li><li>80 cal Bike Erg</li><li>80 m Farmer Carry (45/30)</li>
@@ -490,7 +490,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
     <h2 class="rv">FAQ</h2>
     <div class="rv">
     <details><summary>Qu'est-ce qu'une course hybride ?</summary><p>Une course qui mélange course à pied et exercices fonctionnels (rameur, ski erg, soulevés de terre, wall balls…). On enchaîne un segment de run, puis des stations, jusqu'à la ligne d'arrivée. <a href="course-hybride.html">Lire notre guide complet</a>.</p></details>
-    <details><summary>Open ou Pro, que choisir ?</summary><p>Les deux courses ont le même enchaînement. La Pro est plus lourde (par exemple Deadlifts 80/55 au lieu de 60/45, Wall Balls 9/6 au lieu de 6/3) et remplace le step over par un jump over sur la box. Choisis l'Open si tu découvres la course hybride.</p></details>
+    <details><summary>Open ou Pro, que choisir ?</summary><p>L'Open est accessible à tout le monde : l'objectif, c'est de terminer la course et de prendre du plaisir. La Pro est plus compétitive, avec des charges pour des sportifs plus avancés (par exemple Deadlifts 80/55 au lieu de 60/45, Wall Balls 9/6 au lieu de 6/3, et un jump over au lieu d'un step over sur la box). Les deux courses ont le même enchaînement.</p></details>
     <details><summary>Comment s'inscrire ?</summary><p>Clique sur « Inscription » : tu arrives sur notre page Competition Corner, où tu crées ta team et règles l'inscription.</p></details>
     <details><summary>Combien de teams peuvent participer ?</summary><p>100 teams maximum. Une fois ce nombre atteint, les inscriptions sont clôturées.</p></details>
     </div>
@@ -533,12 +533,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
   const RACES = {
     open: {
       title: "Open Race",
-      intro: "Quatre blocs : 800 m de run, puis deux stations. Les deux athlètes de la team se partagent les répétitions. Charges hommes / femmes en kg.",
+      intro: "Accessible à tout le monde : l'objectif, c'est de terminer la course et de prendre du plaisir. Quatre blocs : 800 m de run, puis deux stations, que les deux athlètes de la team se partagent. Charges hommes / femmes en kg.",
       wod: ["800 m run", "80 cal Row", "80 Deadlifts (60/45)", "800 m run", "80 cal Bike Erg", "80 m Farmer Carry (45/30)", "800 m run", "80 cal Ski", "80 Burpees Box Step Over", "800 m run", "80 cal Echo Bike", "80 Wall Ball Shots (6/3)"]
     },
     pro: {
       title: "Pro Race",
-      intro: "Le même enchaînement, en version athlètes confirmés : charges plus lourdes et Burpees Box Jump Over. Charges hommes / femmes en kg.",
+      intro: "Plus compétitive, pour des sportifs plus avancés : le même enchaînement, avec des charges plus lourdes et des Burpees Box Jump Over. Charges hommes / femmes en kg.",
       wod: ["800 m run", "80 cal Row", "80 Deadlifts (80/55)", "800 m run", "80 cal Bike Erg", "80 m Farmer Carry (65/45)", "800 m run", "80 cal Ski", "80 Burpees Box Jump Over", "800 m run", "80 cal Echo Bike", "80 Wall Ball Shots (9/6)"]
     }
   };
