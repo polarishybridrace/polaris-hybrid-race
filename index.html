@@ -306,6 +306,24 @@ a.card:hover .go{transform:translateX(6px)}
 @media(max-width:900px){.infos .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.infos .grid{grid-template-columns:minmax(0,1fr)}}
 
+/* Programme 9 semaines */
+.p9{position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 20%,#0b2a33,#000 60%)}
+.p9 .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.p9 .kick{display:inline-block;margin:0 0 16px;padding:6px 14px;background:var(--lime);color:#000;font:800 12px Unbounded,sans-serif;text-transform:uppercase;letter-spacing:.08em;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.p9 h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.p9 .lead{color:#d9dde2;font-size:18px;max-width:52ch;margin:0 0 22px}
+.p9 ul{list-style:none;margin:0 0 30px;padding:0}
+.p9 li{position:relative;padding:7px 0 7px 30px;color:var(--soft)}
+.p9 li b{color:#fff}
+.p9 li::before{content:"";position:absolute;left:0;top:15px;width:16px;height:4px;background:var(--grad)}
+.weeks{padding:clamp(20px,3vw,32px);border:1px solid var(--line);background:#0a0c0ecc}
+.weeks .row{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;align-items:end;height:170px}
+.weeks .row i{display:block;background:var(--grad);background-size:900% 100%;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+.weeks .lbl{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-top:8px;text-align:center;font:800 11px Unbounded,sans-serif;color:var(--soft)}
+.weeks .ends{display:flex;justify-content:space-between;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font:800 13px Unbounded,sans-serif;text-transform:uppercase}
+.weeks .ends span:last-child{color:var(--lime)}
+@media(max-width:860px){.p9 .wrap{grid-template-columns:minmax(0,1fr)}}
+
 /* Inscription */
 .signup{position:relative;background:#000;overflow:hidden}
 .signup::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;background:radial-gradient(closest-side,#3ef08f88,#22c8e655 45%,#3b6cff33 70%,transparent);pointer-events:none;animation:glow 6s ease-in-out infinite alternate}
@@ -448,6 +466,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
       <div><b>3,2 km</b><small>de course à pied</small></div>
       <div><b>8</b><small>stations de 80</small></div>
       <div><b>100</b><small>teams maximum</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="band-line" aria-hidden="true"></div>
+<section class="band p9" id="programme">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kick">Nouveau · Programme officiel PHR/27</p>
+      <h2>Arrive prêt <span>le 27 mars</span></h2>
+      <p class="lead">Neuf semaines de programmation conçue par l'équipe Polaris Fitness pour arriver sur la ligne de départ en confiance. Tu n'as plus à te demander quoi faire : tes séances t'attendent jour après jour dans l'appli Strivee.</p>
+      <ul>
+        <li><b>9 semaines</b>, du lundi 25 janvier au jour de la course</li>
+        <li><b>5 séances par semaine</b> : haut du corps, bas du corps, WOD courts et longs</li>
+        <li><b>Pour tous les niveaux</b>, que tu sois en Open ou en Pro</li>
+      </ul>
+      <a class="btn" href="programme-9-semaines.html">Découvrir le programme</a>
+    </div>
+    <div class="weeks rv" aria-hidden="true">
+      <div class="row"><i style="height:38%;background-position:0.0% 0"></i><i style="height:46%;background-position:12.5% 0"></i><i style="height:54%;background-position:25.0% 0"></i><i style="height:62%;background-position:37.5% 0"></i><i style="height:70%;background-position:50.0% 0"></i><i style="height:78%;background-position:62.5% 0"></i><i style="height:86%;background-position:75.0% 0"></i><i style="height:94%;background-position:87.5% 0"></i><i style="height:100%;background-position:100.0% 0"></i></div>
+      <div class="lbl"><span>S1</span><span>S2</span><span>S3</span><span>S4</span><span>S5</span><span>S6</span><span>S7</span><span>S8</span><span>S9</span></div>
+      <div class="ends"><span>Départ · 25.01</span><span>Race day · 27.03</span></div>
     </div>
   </div>
 </section>
