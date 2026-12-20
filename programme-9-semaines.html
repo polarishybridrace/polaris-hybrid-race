@@ -99,7 +99,7 @@ footer a{color:#8b939b;margin-right:16px}
 {
   // ===== Liens et contenus à modifier =====
   // Coller ici le lien de la page de vente Strivee (ex. "https://..."). Tant qu'il est vide,
-  // les boutons affichent « Bientôt disponible » et ne mènent nulle part.
+  // les boutons affichent « Infos soon » et ne mènent nulle part.
   const STRIVEE_URL = "";
   // Prix affiché à côté du bouton (ex. "49 €"). Laisser vide pour ne rien afficher.
   const PRIX = "";
@@ -110,7 +110,7 @@ footer a{color:#8b939b;margin-right:16px}
       a.href = STRIVEE_URL; a.target = "_blank"; a.rel = "noopener";
     } else {
       a.removeAttribute('href'); a.classList.add('off');
-      a.setAttribute('aria-disabled', 'true'); a.textContent = "Bientôt disponible";
+      a.setAttribute('aria-disabled', 'true'); a.textContent = "Infos soon";
     }
   });
   if (!STRIVEE_URL) document.querySelectorAll('.js-bientot').forEach(el => el.hidden = false);
