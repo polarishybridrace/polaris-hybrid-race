@@ -380,14 +380,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
 .top.show{opacity:1;transform:none;pointer-events:auto}
 
 /* Parcours qui se dessine au défilement */
-.route{max-width:1000px;margin:64px auto 0}
+.route{max-width:1000px;margin:8px auto 0}
+.js #format .wod{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .route-cap{display:block;text-align:center;font:800 13px Unbounded,sans-serif;text-transform:uppercase;letter-spacing:.2em;color:var(--soft);margin-bottom:26px}
 .route-box{position:relative}
 .route-box svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .route-base{fill:none;stroke:#ffffff26;stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round}
 .route-line{fill:none;stroke:var(--lime);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #d8fb06aa)}
 .route-head{fill:#fff;filter:drop-shadow(0 0 8px var(--lime)) drop-shadow(0 0 16px var(--lime))}
-.route-stop{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:150px;text-align:center;pointer-events:none}
+.route-stop{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:170px;text-align:center;pointer-events:none}
 .route-stop i{display:block;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#0b0d10;border:3px solid #ffffff40;transition:background .35s,border-color .35s,box-shadow .35s,transform .35s cubic-bezier(.3,1.6,.5,1)}
 .route-stop b{margin-top:10px;font:800 clamp(12px,1.3vw,15px)/1.2 Unbounded,sans-serif;text-transform:uppercase;color:#ffffff59;transition:color .35s}
 .route-stop small{font-size:13px;color:#ffffff40;transition:color .35s}
@@ -752,7 +753,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
 <script>
 // Parcours qui se dessine au défilement (runs et stations qui s'allument une à une)
 {
-  const STOPS = [["Run","800 m","run"],["Row","80 cal"],["Deadlifts","80 reps"],["Run","800 m","run"],["Bike Erg","80 cal"],["Farmer Carry","80 m"],["Run","800 m","run"],["Ski","80 cal"],["Burpees","80 reps"],["Run","800 m","run"],["Echo Bike","80 cal"],["Wall Balls","80 reps"],["Arrivée","PHR/27","end"]];
+  // Étapes lues dans la liste des épreuves (Open ou Pro), avec toutes leurs infos
+  let STOPS = [];
+  function readStops() {
+    STOPS = [...document.querySelectorAll("#panel .wod li")].map(li => {
+      const t = li.textContent.trim();
+      let m = t.match(/^(\d+\s*m)\s+run$/i);
+      if (m) return ["Run", m[1], "run"];
+      m = t.match(/^(\d+(?:\s*(?:cal|m))?)\s+(.+?)(?:\s*\(([^)]+)\))?$/i);
+      if (!m) return [t, ""];
+      const qty = /\D/.test(m[1]) ? m[1] : m[1] + " reps";
+      return [m[2], qty + (m[3] ? " · " + m[3] + " kg" : "")];
+    });
+    if (STOPS.length) STOPS.push(["Arrivée", "PHR/27", "end"]);
+  }
   const box = document.getElementById("route-box");
   const NS = "http://www.w3.org/2000/svg";
   const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -760,8 +774,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
 
   function build() {
     const W = box.clientWidth; if (!W || W === lastW) return; lastW = W;
+    if (!STOPS.length) { box.innerHTML = ""; box.style.height = "0"; line = null; return; }
     const cols = W >= 820 ? 5 : W >= 560 ? 4 : 2;
-    const gap = cols === 2 ? 118 : 130, r = gap / 2, pad = r + 16;
+    const gap = cols === 2 ? 150 : 140, r = gap / 2, pad = r + 16;
     const rows = Math.ceil(STOPS.length / cols), step = (W - 2 * pad) / (cols - 1);
     const pts = STOPS.map((_, i) => {
       const row = Math.floor(i / cols), c = i % cols, col = row % 2 ? cols - 1 - c : c;
@@ -779,7 +794,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
       lens.push(L);
     }
     total = L;
-    box.style.height = (24 + (rows - 1) * gap + 70) + "px";
+    box.style.height = (24 + (rows - 1) * gap + 90) + "px";
     box.innerHTML = "";
     const s = document.createElementNS(NS, "svg");
     const base = document.createElementNS(NS, "path"); base.setAttribute("d", d); base.setAttribute("class", "route-base");
@@ -790,7 +805,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
     stops = STOPS.map(([n, m, k], i) => {
       const el = document.createElement("div");
       el.className = "route-stop" + (k ? " " + k : "");
-      el.style.left = pts[i][0] + "px"; el.style.top = pts[i][1] + "px";
+      el.style.width = Math.min(cols === 2 ? 118 : 170, step - 12) + "px"; el.style.left = pts[i][0] + "px"; el.style.top = pts[i][1] + "px";
       el.innerHTML = "<i></i><b></b><small></small>";
       el.querySelector("b").textContent = n; el.querySelector("small").textContent = m;
       box.appendChild(el); return el;
@@ -817,6 +832,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive: true });
   addEventListener("resize", update);
   new ResizeObserver(build).observe(box);
+  readStops();
+  // Changement d'onglet Open / Pro : on reconstruit le parcours avec les bonnes charges
+  new MutationObserver(() => { readStops(); lastW = 0; build(); }).observe(document.getElementById("panel"), { childList: true });
   still.addEventListener && still.addEventListener("change", update);
   build();
 }
