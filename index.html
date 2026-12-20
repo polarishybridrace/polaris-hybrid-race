@@ -379,6 +379,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
 .top{position:fixed;right:16px;bottom:16px;z-index:15;width:48px;height:48px;display:grid;place-items:center;background:var(--lime);color:#000;text-decoration:none;font-weight:900;font-size:20px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
 .top.show{opacity:1;transform:none;pointer-events:auto}
 
+/* Parcours qui se dessine au défilement */
+.route{max-width:1000px;margin:64px auto 0}
+.route-cap{display:block;text-align:center;font:800 13px Unbounded,sans-serif;text-transform:uppercase;letter-spacing:.2em;color:var(--soft);margin-bottom:26px}
+.route-box{position:relative}
+.route-box svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.route-base{fill:none;stroke:#ffffff26;stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round}
+.route-line{fill:none;stroke:var(--lime);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #d8fb06aa)}
+.route-head{fill:#fff;filter:drop-shadow(0 0 8px var(--lime)) drop-shadow(0 0 16px var(--lime))}
+.route-stop{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:150px;text-align:center;pointer-events:none}
+.route-stop i{display:block;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#0b0d10;border:3px solid #ffffff40;transition:background .35s,border-color .35s,box-shadow .35s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.route-stop b{margin-top:10px;font:800 clamp(12px,1.3vw,15px)/1.2 Unbounded,sans-serif;text-transform:uppercase;color:#ffffff59;transition:color .35s}
+.route-stop small{font-size:13px;color:#ffffff40;transition:color .35s}
+.route-stop.run i{border-radius:4px;transform:rotate(45deg)}
+.route-stop.on i{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 6px #d8fb0626,0 0 18px #d8fb06;transform:scale(1.2)}
+.route-stop.run.on i{transform:rotate(45deg) scale(1.2)}
+.route-stop.on b{color:#fff}
+.route-stop.on.run b,.route-stop.on.end b{color:var(--lime)}
+.route-stop.on small{color:var(--soft)}
+.route-stop.end i{width:30px;height:30px;margin-top:-15px;border-radius:0;background:repeating-conic-gradient(#fff 0 25%,#000 0 50%) 0 0/10px 10px;border-color:#fff}
+.route-stop.end.on i{border-color:var(--lime)}
+@media(max-width:559px){.route-cap{letter-spacing:.1em;font-size:12px}.route-stop{width:120px}.route-stop b{font-size:12px}}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -462,6 +484,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
         <li class="run">800 m run</li><li>80 cal Echo Bike</li><li>80 Wall Ball Shots (6/3)</li>
       </ol>
     </div>
+    <div class="route" id="route" aria-hidden="true"><span class="route-cap">Ton parcours, étape par étape</span><div class="route-box" id="route-box"></div></div>
     <div class="totals rv">
       <div><b>3,2 km</b><small>de course à pied</small></div>
       <div><b>8</b><small>stations de 80</small></div>
@@ -724,6 +747,78 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-bet
   const burger = $("burger");
   burger.addEventListener("click", () => { const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); burger.setAttribute("aria-label", o ? "Fermer le menu" : "Ouvrir le menu"); });
   links.forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); burger.setAttribute("aria-expanded", false); }));
+}
+</script>
+<script>
+// Parcours qui se dessine au défilement (runs et stations qui s'allument une à une)
+{
+  const STOPS = [["Run","800 m","run"],["Row","80 cal"],["Deadlifts","80 reps"],["Run","800 m","run"],["Bike Erg","80 cal"],["Farmer Carry","80 m"],["Run","800 m","run"],["Ski","80 cal"],["Burpees","80 reps"],["Run","800 m","run"],["Echo Bike","80 cal"],["Wall Balls","80 reps"],["Arrivée","PHR/27","end"]];
+  const box = document.getElementById("route-box");
+  const NS = "http://www.w3.org/2000/svg";
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let lens = [], total = 1, line, head, stops = [], lastW = 0;
+
+  function build() {
+    const W = box.clientWidth; if (!W || W === lastW) return; lastW = W;
+    const cols = W >= 820 ? 5 : W >= 560 ? 4 : 2;
+    const gap = cols === 2 ? 118 : 130, r = gap / 2, pad = r + 16;
+    const rows = Math.ceil(STOPS.length / cols), step = (W - 2 * pad) / (cols - 1);
+    const pts = STOPS.map((_, i) => {
+      const row = Math.floor(i / cols), c = i % cols, col = row % 2 ? cols - 1 - c : c;
+      return [pad + col * step, 24 + row * gap];
+    });
+    // Tracé : lignes droites dans chaque rangée, demi-tours en bout de rangée
+    let d = "M" + pts[0][0] + " " + pts[0][1], L = 0; lens = [0];
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+      if (y1 !== y0) {
+        const dir = Math.floor(i / cols) % 2 ? 1 : 0; // virage à droite ou à gauche
+        d += " A" + r + " " + r + " 0 0 " + dir + " " + x0 + " " + y1; L += Math.PI * r;
+        d += " L" + x1 + " " + y1; L += Math.abs(x1 - x0);
+      } else { d += " L" + x1 + " " + y1; L += Math.abs(x1 - x0); }
+      lens.push(L);
+    }
+    total = L;
+    box.style.height = (24 + (rows - 1) * gap + 70) + "px";
+    box.innerHTML = "";
+    const s = document.createElementNS(NS, "svg");
+    const base = document.createElementNS(NS, "path"); base.setAttribute("d", d); base.setAttribute("class", "route-base");
+    line = document.createElementNS(NS, "path"); line.setAttribute("d", d); line.setAttribute("class", "route-line");
+    line.style.strokeDasharray = total; line.style.strokeDashoffset = total;
+    head = document.createElementNS(NS, "circle"); head.setAttribute("r", 7); head.setAttribute("class", "route-head");
+    s.append(base, line, head); box.appendChild(s);
+    stops = STOPS.map(([n, m, k], i) => {
+      const el = document.createElement("div");
+      el.className = "route-stop" + (k ? " " + k : "");
+      el.style.left = pts[i][0] + "px"; el.style.top = pts[i][1] + "px";
+      el.innerHTML = "<i></i><b></b><small></small>";
+      el.querySelector("b").textContent = n; el.querySelector("small").textContent = m;
+      box.appendChild(el); return el;
+    });
+    update();
+  }
+
+  function update() {
+    if (!line) return;
+    let p = 1;
+    if (!still.matches) {
+      const b = box.getBoundingClientRect(), vh = innerHeight;
+      p = Math.min(1, Math.max(0, (vh * 0.8 - b.top) / (b.height + vh * 0.25)));
+    }
+    const drawn = total * p;
+    line.style.strokeDashoffset = total - drawn;
+    const pt = line.getPointAtLength(Math.max(0.01, drawn));
+    head.setAttribute("cx", pt.x); head.setAttribute("cy", pt.y);
+    head.style.opacity = p > 0 && p < 1 ? 1 : 0;
+    stops.forEach((el, i) => el.classList.toggle("on", lens[i] <= drawn + 1 && p > 0));
+  }
+
+  let ticking = false;
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive: true });
+  addEventListener("resize", update);
+  new ResizeObserver(build).observe(box);
+  still.addEventListener && still.addEventListener("change", update);
+  build();
 }
 </script>
 </body>
